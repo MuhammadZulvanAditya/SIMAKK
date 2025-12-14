@@ -10,18 +10,18 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('pembayaran_tk', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('siswa_id')->constrained('siswa_tk')->onDelete('cascade');
-            $table->string('jenis_tagihan'); // kolom jenis tagihan
-            $table->decimal('jumlah', 10, 2);
-            $table->date('tanggal');
-            $table->dropColumn('tanggal_bayar');
-            $table->enum('status', ['lunas', 'belum'])->default('belum'); // kolom status
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('pembayaran_tk', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('siswa_id')->constrained('siswa_tk')->onDelete('cascade');
+        $table->string('jenis_tagihan'); // kolom jenis tagihan
+        $table->decimal('jumlah', 10, 2);
+        $table->date('tanggal');
+        $table->enum('status', ['lunas', 'belum'])->default('belum'); // kolom status
+        $table->timestamps();
+    });
+}
+
 
     /**
      * Reverse the migrations.
